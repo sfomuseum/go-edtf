@@ -1,6 +1,9 @@
 GOMOD=$(shell test -f "go.work" && echo "readonly" || echo "vendor")
 LDFLAGS=-s -w
 
+vuln:
+	govulncheck -show verbose ./...
+
 cli:
 	go build -mod $(GOMOD) -ldflags="$(LDFLAGS)" -o bin/parse cmd/parse/main.go
 	go build -mod $(GOMOD) -ldflags="$(LDFLAGS)" -o bin/matches cmd/matches/main.go
@@ -32,4 +35,4 @@ wasip2:
 sqlite:
 	CGO_CFLAGS="-I/opt/homebrew/opt/sqlite/include" \
 	CGO_LDFLAGS="-Wl,-undefined,dynamic_lookup" \
-	go build -tags sqlite -buildmode=c-shared -o edtf_ext.dylib cmd/edtf-sqlite/main.go
+	go build -tags sqlite -buildmode=c-shared -o edtf_ext.dylib ./cmd/edtf-sqlite

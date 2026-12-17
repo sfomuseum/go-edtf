@@ -5,10 +5,11 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"github.com/sfomuseum/go-edtf/parser"
 	"io"
 	"log"
 	"os"
+
+	"github.com/sfomuseum/go-edtf/parser"	
 )
 
 func main() {
